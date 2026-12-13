@@ -1,6 +1,7 @@
 // Ultimate Tris — Programmazione Orientata agli Oggetti e Laboratori, Udine, a.a. 2026-27
 package tris;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -13,20 +14,44 @@ import java.util.List;
  * Gli spazi sono uno solo, nessuno spazio in fondo.
  */
 public class Cronaca implements Spettatore {
-    // scrivete qui i campi che vi servono
+    private List<String> righe = new ArrayList<>();
+    private UltimateTris partita;
 
     /** Una cronaca ancora vuota della partita. Per scriverla va aggiunta come spettatore della stessa partita. */
     public Cronaca(UltimateTris partita) {
-        // scrivete qui
+        this.partita = partita;
     }
 
     @Override
     public void mossaFatta(Mossa mossa, Segno segno) {
-        // scrivete qui
+        String cronacaMossa = segno + " " + mossa.rigaGrande() + " " + mossa.colonnaGrande()+ " " + mossa.riga() + " " + mossa.colonna();
+        Segno vittoriaPiccola = null;
+        String cronacaVittoriaGrande = null;
+        String cronacaVittoriaPiccola = segno + " vince il tris piccolo " + mossa.rigaGrande() + " " + mossa.colonnaGrande();
+
+        if (partita.getVincitore(mossa.rigaGrande(), mossa.colonnaGrande()) != null) {
+            vittoriaPiccola = partita.getVincitore(mossa.rigaGrande(), mossa.colonnaGrande());
+        }
+        if (partita.isFinita()) {
+            if (partita.getVincitore() == null) {
+                cronacaVittoriaGrande = "Pari";
+            } else {
+                cronacaVittoriaGrande = segno + " vince la partita";
+            }
+        }
+
+        righe.add(cronacaMossa);
+        if (vittoriaPiccola != null) {
+            righe.add(cronacaVittoriaPiccola);
+        }
+        if (partita.isFinita()) {
+            righe.add(cronacaVittoriaGrande);
+        }
     }
 
     /** Le righe scritte fin qui, in una lista nuova: cambiarla non cambia la cronaca. */
     public List<String> getRighe() {
-        return null; // scrivete qui
+        List<String> righeCopia = new ArrayList<>(righe);
+        return righeCopia;
     }
 }
